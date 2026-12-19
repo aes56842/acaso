@@ -4,29 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ACASO</title>
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="opening-sections.css">
+<link rel="stylesheet" href="styles.css?v=40">
+
 </head>
 <body>
 <header class="topbar"><a class="brand" href="#top" aria-label="ACASO home"><img src="acaso-wordmark.png" alt="ACASO"></a><a class="wait small" href="#contact">Join the Waitlist</a></header>
 <main id="top">
-<section class="hero band">
-  <img class="hero-art" src="collage.png" alt="ACASO collage artwork">
-  <div class="shade"></div>
-  <div class="hero-copy wrap">
-    <h1>Connecting Ambition<br class="hero-desktop-break"> With Opportunity<span class="hero-mobile-ending">, Everywhere</span></h1>
-    <p>Learn, connect, and enjoy tailor made enrichment opportunities from any industry.</p>
-    <a class="wait" href="#contact">Join the Waitlist</a>
+<section class="acaso-hero" aria-labelledby="acaso-hero-heading">
+  <img class="acaso-hero-art" src="collage.png" alt="ACASO collage artwork">
+  <div class="acaso-hero-shade"></div>
+  <div class="acaso-hero-copy">
+    <h1 id="acaso-hero-heading">Connecting Ambition with Opportunity</h1>
+    <p>Learn, connect, and enjoy tailor made enrichment opportunities from any industry.</p><svg class="acaso-hero-underline" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 238 25" preserveAspectRatio="none"><path fill="#ffe35b" d="M77 4h67v1H77zM61 5h114v1H61zM51 6h149v1H51zM42 7h174v1H42zM35 8h194v1H35zM29 9h203v1H29zM24 10h68v1H24zM124 10h109v1H124zM19 11h50v1H19zM160 11h74v1H160zM15 12h42v1H15zM180 12h53v1H180zM12 13h36v1H12zM199 13h33v1H199zM9 14h31v1H9zM7 15h27v1H7zM4 16h25v1H4zM4 17h20v1H4zM4 18h17v1H4zM6 19h12v1H6zM10 20h4v1H10z"/></svg>
+    <a class="wait acaso-hero-wait" href="#contact">Join the Waitlist</a>
   </div>
 </section>
-
-<section class="video-band band">
-  <div class="video-frame"><video muted loop playsinline preload="none" poster="what-will-you-do-poster.jpg"><source data-src="what-will-you-do.mp4" type="video/mp4"></video>
-  <div class="video-shade"></div>
-  <button class="video-toggle" type="button" aria-label="Play video" aria-pressed="false"><span aria-hidden="true"></span></button></div>
-  <div class="video-title"><h2 class="video-kicker">Every Field,<br>Every Professional,<br>No Experience Required</h2></div>
+<section class="acaso-intro" aria-labelledby="acaso-video-heading">
+  <div class="acaso-video-frame">
+    <video id="acaso-intro-video" muted loop playsinline webkit-playsinline preload="metadata" poster="what-will-you-do-poster.jpg" aria-label="Explore opportunities across different fields">
+      <source src="what-will-you-do.mp4" type="video/mp4">
+    </video>
+    <div class="acaso-video-shade"></div>
+    <button class="acaso-video-toggle" type="button" aria-label="Play video" aria-pressed="false"><span aria-hidden="true"></span></button>
+  </div>
+  <div class="acaso-video-copy">
+    <h2 id="acaso-video-heading">Every Field,<br>Every Professional,<br>No Experience Required</h2>
+    <svg class="acaso-underline-desktop" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 316 23" preserveAspectRatio="none"><path fill="#ffe35b" d="M99 3h6v1H99zM106 3h15v1H106zM124 3h9v1H124zM135 3h45v1H135zM82 4h38v1H82zM123 4h10v1H123zM136 4h60v1H136zM71 5h48v1H71zM122 5h11v1H122zM135 5h80v1H135zM61 6h62v1H61zM124 6h104v1H124zM51 7h42v1H51zM94 7h6v1H94zM166 7h69v1H166zM236 7h3v1H236zM44 8h39v1H44zM186 8h65v1H186zM34 9h40v1H34zM204 9h59v1H204zM24 10h41v1H24zM218 10h54v1H218zM19 11h39v1H19zM233 11h50v1H233zM14 12h37v1H14zM241 12h52v1H241zM11 13h32v1H11zM251 13h48v1H251zM10 14h28v1H10zM262 14h44v1H262zM8 15h26v1H8zM273 15h36v1H273zM6 16h23v1H6zM298 16h6v1H298zM5 17h20v1H5zM4 18h16v1H4z"/></svg>
+    <svg class="acaso-underline-mobile" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 437 21" preserveAspectRatio="none"><path fill="#ffe35b" d="M272 2h16v1H272zM354 2h3v1H354zM218 3h214v1H218zM180 4h253v1H180zM142 5h291v1H142zM114 6h319v1H114zM69 7h202v1H69zM354 7h78v1H354zM58 8h162v1H58zM409 8h17v1H409zM429 8h2v1H429zM51 9h118v1H51zM39 10h94v1H39zM28 11h73v1H28zM12 12h65v1H12zM4 13h59v1H4zM3 14h52v1H3zM3 15h44v1H3zM4 16h33v1H4zM5 17h17v1H5z"/></svg>
+  </div>
 </section>
-
 
 <section id="what" class="what-acaso band"><div class="wrap what-layout">
   <span class="section-eyebrow">What is ACASO?</span>
@@ -113,13 +119,13 @@
 
 
 
-<script src="opening-video.js" defer></script>
+
 
 <script>
 (() => {
   if (!window.matchMedia('(max-width: 700px)').matches) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const panels = Array.from(document.querySelectorAll('main > .band, .getting-started > .getting-step'))
+  const panels = Array.from(document.querySelectorAll('main > .band, .acaso-hero, .acaso-intro, .getting-started > .getting-step'))
     .filter(el => getComputedStyle(el).display !== 'none');
   let startY = 0;
   let startIndex = 0;
@@ -186,5 +192,5 @@
 })();
 </script>
 
-<script src="script.js" defer></script>
+<script src="script.js?v=40" defer></script>
 </body></html>
