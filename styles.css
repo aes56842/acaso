@@ -1180,3 +1180,46 @@ body{padding-top:74px!important}
 
 .acaso-hero-underline{display:none}
 @media(max-width:700px){.acaso-hero-underline{display:block;width:48%;height:clamp(14px,4vw,25px);margin:16px 0 0 3%}}
+
+/* v41: Discover Variety. Scoped to this section to preserve the rest of v40. */
+main > section.variety.band{display:flex;align-items:center;min-height:calc(100svh - 74px);height:auto;padding:clamp(64px,10vh,110px) 0;background:#181818;overflow:hidden}
+.variety-content{width:89%;max-width:1400px;margin:0 auto}
+.variety-heading-row{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:4px}
+.variety-heading-row h2{font:700 clamp(28px,2.2vw,38px)/1.15 "Montserrat Local",Arial,sans-serif!important;letter-spacing:-.02em;margin:0}
+.variety-description{font:400 clamp(15px,1.2vw,19px)/1.5 "Montserrat Local",Arial,sans-serif;color:#d1d1d1;margin:0 0 18px}
+.variety-gallery{position:relative;--variety-gap:16px;--variety-small:15%;--variety-large:50%}
+.variety-viewport{overflow:hidden;width:100%}
+.variety-track{display:flex;gap:var(--variety-gap);align-items:flex-start;transform:translate3d(0,0,0);transition:transform 700ms cubic-bezier(.22,1,.36,1);will-change:transform}
+.variety-card{appearance:none;-webkit-appearance:none;display:block;flex:0 0 var(--variety-small);min-width:0;padding:0;margin:0;border:0;background:transparent;color:#cfcfcf;text-align:left;cursor:pointer;transition:flex-basis 700ms cubic-bezier(.22,1,.36,1);font-family:"Montserrat Local",Arial,sans-serif;overflow:hidden}
+.variety-card.is-active{flex-basis:var(--variety-large)}
+.variety-image{display:block;width:100%;height:clamp(245px,27.7vw,420px);overflow:hidden;border:1px solid transparent;border-radius:3px;background:#262626;transition:border-color 350ms}
+.variety-card.is-active .variety-image{border-color:#b8b8b8}
+.variety-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.variety-label{display:block;font:400 clamp(13px,1vw,16px)/1.4 "Montserrat Local",Arial,sans-serif;margin-top:10px;min-height:2.8em;overflow-wrap:normal}
+.variety-arrow,.variety-auto{appearance:none;display:grid;place-items:center;width:32px;height:32px;padding:0;flex:none;border:1px solid #c2c2c2;border-radius:50%;background:transparent;color:#eee;cursor:pointer;font:400 19px/1 Arial,sans-serif}
+.variety-arrow{position:absolute;top:calc((clamp(245px,27.7vw,420px) - 32px)/2);z-index:2}
+.variety-previous{left:-46px}.variety-next{right:-46px}
+.variety-auto{width:27px;height:27px;font-size:12px;letter-spacing:-2px}
+.variety-auto span{margin-left:-2px}
+.variety-card:focus-visible{outline:none}
+.variety-card:focus-visible .variety-image{outline:3px solid #ffca00;outline-offset:-4px}
+.variety-arrow:focus-visible,.variety-auto:focus-visible{outline:3px solid #ffca00;outline-offset:4px}
+.variety-arrow:hover,.variety-auto:hover{border-color:#ffca00;color:#ffca00}
+.variety-track.no-motion,.variety-track.no-motion .variety-card{transition:none!important}
+.variety-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:701px) and (max-width:1100px){.variety-content{width:86%}.variety-gallery{--variety-gap:12px}.variety-previous{left:-40px}.variety-next{right:-40px}}
+@media(max-width:700px){
+ main > section.variety.band{min-height:100svh!important;height:auto!important;padding:116px 0 64px!important;align-items:center!important}
+ .variety-content{width:86%;max-width:none}
+ .variety-heading-row h2{font-size:clamp(27px,7vw,36px)!important}
+ .variety-description{font-size:clamp(14px,3.7vw,17px);line-height:1.5;margin-bottom:24px;max-width:36em}
+ .variety-gallery{--variety-gap:12px;padding-bottom:46px}
+ .variety-image{height:clamp(285px,52svh,520px);border-radius:5px}
+ .variety-label{font-size:13px;margin-top:10px;min-height:2.8em}
+ .variety-arrow{top:auto;bottom:0;width:34px;height:34px}
+ .variety-previous{left:calc(50% - 45px)}.variety-next{right:calc(50% - 45px)}
+}
+@media(prefers-reduced-motion:reduce){.variety-track,.variety-card,.variety-image{transition:none!important}}
+
+/* v42: smaller arrows with symmetric SVG bounds, centered inside each circle. */
+.variety-arrow svg{display:block;width:14px;height:14px;margin:0;pointer-events:none}

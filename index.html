@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ACASO</title>
-<link rel="stylesheet" href="styles.css?v=40">
+<link rel="stylesheet" href="styles.css?v=42">
 
 </head>
 <body>
@@ -40,12 +40,76 @@
   <p>ACASO is a free career exploration web app built for students. Discover opportunities, learn directly from professionals, and explore where your interests can take you—no experience or existing connections required.</p>
 </div></section>
 
-<section id="what-you-get" class="what-you-get band"><div class="wrap what-you-get-layout">
-  <span class="section-eyebrow">What’s in it for me?</span>
-  <h2>Explore more. Discover what fits.</h2>
-  <p>From real opportunities to professional insight and personalized support, ACASO gives you more ways to explore your interests and take the next step.</p>
-  <span class="chapter-cue" aria-hidden="true">↓</span>
-</div></section>
+<section id="what-you-get" class="variety band" aria-labelledby="variety-heading">
+  <div class="variety-content">
+    <div class="variety-heading-row">
+      <h2 id="variety-heading">Discover Variety</h2>
+      <button class="variety-auto" type="button" aria-label="Pause automatic image changes" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
+    </div>
+    <p class="variety-description">Get lost in a variety of different fields and industries. Whether you have a plan or none at all</p>
+    <div class="variety-gallery" role="region" aria-roledescription="carousel" aria-label="Fields and industries">
+      <button class="variety-arrow variety-previous" type="button" aria-label="Previous field"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 12H6m5-5-5 5 5 5"/></svg></button>
+      <div class="variety-viewport">
+        <div class="variety-track">
+        <button class="variety-card is-active" type="button" aria-pressed="true" aria-label="Show Creative Media">
+          <span class="variety-image"><img src="variety/creative-media.png" alt="Animator working on a detailed stop motion film set" loading="eager" decoding="async"></span>
+          <span class="variety-label">Creative Media</span>
+        </button>
+        <button class="variety-card" type="button" aria-pressed="false" aria-label="Show Sports">
+          <span class="variety-image"><img src="variety/sports.png" alt="Athletes racing on an outdoor track" loading="eager" decoding="async"></span>
+          <span class="variety-label">Sports</span>
+        </button>
+        <button class="variety-card" type="button" aria-pressed="false" aria-label="Show Art &amp; Design">
+          <span class="variety-image"><img src="variety/art-design.png" alt="Artist drawing a detailed illustration" loading="eager" decoding="async"></span>
+          <span class="variety-label">Art &amp; Design</span>
+        </button>
+        <button class="variety-card" type="button" aria-pressed="false" aria-label="Show Engineering">
+          <span class="variety-image"><img src="variety/engineering.png?v=42" alt="Civil engineering construction of a bridge" loading="eager" decoding="async"></span>
+          <span class="variety-label">Engineering</span>
+        </button>
+        <button class="variety-card" type="button" aria-pressed="false" aria-label="Show Life Sciences">
+          <span class="variety-image"><img src="variety/life-sciences.png?v=42" alt="Ocean researchers deploying scientific equipment from a ship" loading="lazy" decoding="async"></span>
+          <span class="variety-label">Life Sciences</span>
+        </button>
+        <button class="variety-card" type="button" aria-pressed="false" aria-label="Show Gaming">
+          <span class="variety-image"><img src="variety/gaming.png" alt="Game development software displaying a virtual mountain landscape" loading="lazy" decoding="async"></span>
+          <span class="variety-label">Gaming</span>
+        </button>
+        <button class="variety-card" type="button" aria-pressed="false" aria-label="Show Health">
+          <span class="variety-image"><img src="variety/health.png?v=42" alt="Surgeons working together in an operating room" loading="lazy" decoding="async"></span>
+          <span class="variety-label">Health</span>
+        </button>
+        <button class="variety-card" type="button" aria-pressed="false" aria-label="Show Music Production">
+          <span class="variety-image"><img src="variety/music.png" alt="Recording microphone and music production monitors" loading="lazy" decoding="async"></span>
+          <span class="variety-label">Music Production</span>
+        </button>
+        <button class="variety-card" type="button" aria-pressed="false" aria-label="Show Animal Care">
+          <span class="variety-image"><img src="variety/animal-care.png" alt="Veterinary team caring for a dog" loading="lazy" decoding="async"></span>
+          <span class="variety-label">Animal Care</span>
+        </button>
+        <button class="variety-card" type="button" aria-pressed="false" aria-label="Show Agriculture">
+          <span class="variety-image"><img src="variety/agriculture.png?v=42" alt="Leafy crops growing inside a greenhouse" loading="lazy" decoding="async"></span>
+          <span class="variety-label">Agriculture</span>
+        </button>
+        <button class="variety-card" type="button" aria-pressed="false" aria-label="Show Live Events">
+          <span class="variety-image"><img src="variety/live-events.jpg" alt="Musicians performing together at a live venue" loading="lazy" decoding="async"></span>
+          <span class="variety-label">Live Events</span>
+        </button>
+        <button class="variety-card" type="button" aria-pressed="false" aria-label="Show Architecture">
+          <span class="variety-image"><img src="variety/architecture.png" alt="Architecture of a Parisian corner building" loading="lazy" decoding="async"></span>
+          <span class="variety-label">Architecture</span>
+        </button>
+        <button class="variety-card" type="button" aria-pressed="false" aria-label="Show Visual Effects">
+          <span class="variety-image"><img src="variety/visual-effects.png" alt="Artist working in a motion capture studio" loading="lazy" decoding="async"></span>
+          <span class="variety-label">Visual Effects</span>
+        </button>
+        </div>
+      </div>
+      <button class="variety-arrow variety-next" type="button" aria-label="Next field"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h12m-5-5 5 5-5 5"/></svg></button>
+      <span class="variety-status" role="status" aria-live="polite" aria-atomic="true"></span>
+    </div>
+  </div>
+</section>
 
 <section class="opportunities band"><div class="wrap opportunity-layout">
   <div class="opportunity-head">
@@ -192,5 +256,5 @@
 })();
 </script>
 
-<script src="script.js?v=40" defer></script>
+<script src="script.js?v=42" defer></script>
 </body></html>
