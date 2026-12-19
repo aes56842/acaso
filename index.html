@@ -5,23 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ACASO</title>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="opening-sections.css">
 </head>
 <body>
-<header class="topbar"><a class="brand" href="#top" aria-label="ACASO home"><img src="acaso-wordmark.png" alt="ACASO"></a><nav class="primary-nav" aria-label="Primary navigation"><a href="#what">What is ACASO?</a><a href="#what-you-get">What You Get</a><a href="#faq">FAQ</a></nav><a class="wait small" href="#contact">Join the Waitlist</a></header>
+<header class="topbar"><a class="brand" href="#top" aria-label="ACASO home"><img src="acaso-wordmark.png" alt="ACASO"></a><a class="wait small" href="#contact">Join the Waitlist</a></header>
 <main id="top">
 <section class="hero band">
   <img class="hero-art" src="collage.png" alt="ACASO collage artwork">
   <div class="shade"></div>
   <div class="hero-copy wrap">
-    <h1><span class="hero-line">Connecting Ambition With</span><span class="hero-line">Opportunity, Everywhere</span></h1>
-    <p>Learn, connect, and enjoy tailor made<br>enrichment opportunities from any industry.</p>
+    <h1>Connecting Ambition<br class="hero-desktop-break"> With Opportunity<span class="hero-mobile-ending">, Everywhere</span></h1>
+    <p>Learn, connect, and enjoy tailor made enrichment opportunities from any industry.</p>
     <a class="wait" href="#contact">Join the Waitlist</a>
   </div>
 </section>
 
 <section class="video-band band">
-  <video autoplay muted loop playsinline preload="metadata" poster="what-will-you-do-poster.jpg"><source src="what-will-you-do.mp4" type="video/mp4"></video>
-  <div class="video-shade"></div><div class="video-title"><span class="video-kicker">Every Field,<br>Every Professional,<br>No Experience Required</span></div>
+  <div class="video-frame"><video muted loop playsinline preload="none" poster="what-will-you-do-poster.jpg"><source data-src="what-will-you-do.mp4" type="video/mp4"></video>
+  <div class="video-shade"></div>
+  <button class="video-toggle" type="button" aria-label="Play video" aria-pressed="false"><span aria-hidden="true"></span></button></div>
+  <div class="video-title"><h2 class="video-kicker">Every Field,<br>Every Professional,<br>No Experience Required</h2></div>
 </section>
 
 
@@ -110,26 +113,7 @@
 
 
 
-<script>
-(() => {
-  const video = document.querySelector('.video-band video');
-  const panel = document.querySelector('.video-band');
-  if (!video || !panel || !('IntersectionObserver' in window)) return;
-  video.muted = true;
-  video.playsInline = true;
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
-        const attempt = video.play();
-        if (attempt && typeof attempt.catch === 'function') attempt.catch(() => {});
-      } else if (!entry.isIntersecting || entry.intersectionRatio < 0.35) {
-        video.pause();
-      }
-    }
-  }, { threshold: [0, 0.35, 0.6, 1] });
-  observer.observe(panel);
-})();
-</script>
+<script src="opening-video.js" defer></script>
 
 <script>
 (() => {
@@ -176,7 +160,7 @@
 (function(){
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const selectors = [
-    '.hero-copy', '.video-title', '.what-layout', '.what-you-get-layout',
+    '.what-layout', '.what-you-get-layout',
     '.opportunity-head', '.opportunity-cards', '.global h2', '.global p',
     '.media-copy', '.media-cards', '.independent-copy',
     '.getting-step .step-row', '.faq-intro', '.faq-list'
@@ -202,4 +186,5 @@
 })();
 </script>
 
+<script src="script.js" defer></script>
 </body></html>
