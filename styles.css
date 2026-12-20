@@ -1223,3 +1223,29 @@ main > section.variety.band{display:flex;align-items:center;min-height:calc(100s
 
 /* v42: smaller arrows with symmetric SVG bounds, centered inside each circle. */
 .variety-arrow svg{display:block;width:14px;height:14px;margin:0;pointer-events:none}
+
+/* v43: upward cycling opportunity types, replacing the previous three cards. */
+main > section.enrichment.band{position:relative;display:flex;align-items:center;justify-content:center;min-height:calc(100svh - 74px);height:auto;padding:80px 0;background:#181818;text-align:center;overflow:hidden}
+.enrichment-content{position:relative;width:92%;max-width:1500px;margin:0 auto}
+.enrichment h2{font:400 clamp(28px,2.7vw,48px)/1.2 "Montserrat Local",Arial,sans-serif!important;letter-spacing:0;margin:0 0 8px;color:#fff}
+.enrichment-description{font:400 clamp(15px,1.15vw,20px)/1.5 "Montserrat Local",Arial,sans-serif;color:#f3f3f3;margin:0 auto;max-width:95%}
+.enrichment-word-window{position:relative;isolation:isolate;overflow:hidden;width:100%;height:1.35em;margin:30px 0 12px;font:700 clamp(44px,9vw,150px)/1 "Montserrat Local",Arial,sans-serif;letter-spacing:-.02em}
+.enrichment-word{position:absolute;inset:0;display:grid;place-items:center;white-space:nowrap;transform:translateY(0);opacity:1;transition:none;will-change:transform,opacity}
+.enrichment-word-next{transform:translateY(110%);opacity:0}
+.enrichment-word-window.is-cycling .enrichment-word{transition:transform 650ms cubic-bezier(.4,0,.2,1),opacity 450ms ease}
+.enrichment-word-window.is-cycling .enrichment-word-current{transform:translateY(-110%);opacity:0}
+.enrichment-word-window.is-cycling .enrichment-word-next{transform:translateY(0);opacity:1}
+.enrichment-motion{display:grid;place-items:center;width:56px;height:44px;margin:0 auto;padding:0;border:0;background:transparent;color:#ffca00;cursor:pointer}
+.enrichment-motion span{display:block;width:48px;height:1px;background:currentColor}
+.enrichment-motion:hover span{height:2px}
+.enrichment-motion:focus-visible{outline:2px solid #ffca00;outline-offset:3px;border-radius:4px}
+.enrichment-accessible{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:700px){
+ main > section.enrichment.band{min-height:100svh!important;height:auto!important;padding:110px 0 80px!important}
+ .enrichment-content{width:92%}
+ .enrichment h2{font-size:clamp(26px,6.5vw,38px)!important;line-height:1.2!important;max-width:95%;margin:0 auto 12px}
+ .enrichment-description{font-size:clamp(14px,3.6vw,18px);max-width:90%;line-height:1.5}
+ .enrichment-word-window{font-size:clamp(29px,8.6vw,62px);margin:32px 0 14px;letter-spacing:-.035em}
+ .enrichment-motion span{width:36px}
+}
+@media(prefers-reduced-motion:reduce){.enrichment-word-window.is-cycling .enrichment-word{transition:none!important}}

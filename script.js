@@ -190,3 +190,79 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
   layout(true);
   updateToggle();
 })();
+
+/* v43: the current opportunity type exits upward as its replacement enters below. */
+(() => {
+  const section = document.querySelector('.enrichment');
+  if (!section) return;
+  const windowElement = section.querySelector('.enrichment-word-window');
+  const current = section.querySelector('.enrichment-word-current');
+  const next = section.querySelector('.enrichment-word-next');
+  const motion = section.querySelector('.enrichment-motion');
+  const words = Array.from(section.querySelectorAll('.enrichment-type'), item => item.textContent.trim());
+  if (!windowElement || !current || !next || !motion || words.length < 2) return;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const interval = 3500, duration = 650;
+  let index = 0, nextIndex = 0, timer = null, finishTimer = null;
+  let visible = false, userPaused = reducedMotion.matches, transitioning = false;
+  const settle = () => {
+    if (!transitioning) return;
+    index = nextIndex;
+    current.textContent = words[index];
+    windowElement.classList.remove('is-cycling');
+    next.textContent = '';
+    transitioning = false;
+    section.dataset.opportunityIndex = String(index);
+  };
+  const stop = () => {
+    if (timer !== null) { clearTimeout(timer); timer = null; }
+    if (finishTimer !== null) { clearTimeout(finishTimer); finishTimer = null; }
+    settle();
+  };
+  const canRun = () => visible && !document.hidden && !userPaused;
+  const schedule = (delay = interval) => {
+    stop();
+    if (canRun()) timer = setTimeout(advance, delay);
+  };
+  const advance = () => {
+    timer = null;
+    if (!canRun()) return;
+    nextIndex = (index + 1) % words.length;
+    next.textContent = words[nextIndex];
+    // Flush the prepared off-screen state before moving both words upward.
+    void windowElement.offsetHeight;
+    transitioning = true;
+    windowElement.classList.add('is-cycling');
+    finishTimer = setTimeout(() => {
+      finishTimer = null;
+      settle();
+      schedule(interval - duration);
+    }, duration);
+  };
+  const updateControl = () => {
+    const label = userPaused ? 'Start cycling opportunity types' : 'Pause cycling opportunity types';
+    motion.setAttribute('aria-label', label);
+    motion.setAttribute('title', label);
+    motion.setAttribute('aria-pressed', String(userPaused));
+  };
+  motion.addEventListener('click', () => { userPaused = !userPaused; updateControl(); schedule(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      visible = entries[0].isIntersecting;
+      schedule();
+    }, { threshold: 0 }).observe(section);
+  } else {
+    const check = () => {
+      const box = section.getBoundingClientRect();
+      const nowVisible = box.top < window.innerHeight && box.bottom > 0;
+      if (visible !== nowVisible) { visible = nowVisible; schedule(); }
+    };
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    check();
+  }
+  document.addEventListener('visibilitychange', () => schedule());
+  reducedMotion.addEventListener('change', event => { userPaused = event.matches; updateControl(); schedule(); });
+  section.dataset.opportunityIndex = '0';
+  updateControl();
+})();
