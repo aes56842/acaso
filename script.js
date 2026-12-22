@@ -191,6 +191,11 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
   updateToggle();
 })();
 
+
+
+
+
+
 /* v43: the current opportunity type exits upward as its replacement enters below. */
 (() => {
   const section = document.querySelector('.enrichment');
@@ -202,7 +207,7 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
   const words = Array.from(section.querySelectorAll('.enrichment-type'), item => item.textContent.trim());
   if (!windowElement || !current || !next || !motion || words.length < 2) return;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const interval = 3500, duration = 650;
+  const interval = 3000, duration = 650;
   let index = 0, nextIndex = 0, timer = null, finishTimer = null;
   let visible = false, userPaused = reducedMotion.matches, transitioning = false;
   const settle = () => {
